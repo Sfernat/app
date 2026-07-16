@@ -1,0 +1,193 @@
+{
+  "app_name": "Soluciones 6G",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A highly structured, legible, and authoritative tool built for the reality of field work and the rigor of financial management.",
+  "color": {
+    "surface": "#F8F9FA",
+    "onSurface": "#1C1F23",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#3A4149",
+    "surfaceTertiary": "#EAECEF",
+    "onSurfaceTertiary": "#4B5563",
+    "surfaceInverse": "#1C1F23",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#BA4A34",
+    "brandPrimary": "#BA4A34",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#E8705B",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#FCECE9",
+    "onBrandTertiary": "#BA4A34",
+    "success": "#2D7D46",
+    "onSuccess": "#FFFFFF",
+    "warning": "#D97706",
+    "onWarning": "#FFFFFF",
+    "error": "#DC2626",
+    "onError": "#FFFFFF",
+    "info": "#4B5563",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E7EB",
+    "borderStrong": "#D1D5DB",
+    "divider": "#F3F4F6",
+    "dark": {
+      "surface": "#111315",
+      "onSurface": "#F3F4F6",
+      "surfaceSecondary": "#1C1F23",
+      "onSurfaceSecondary": "#D1D5DB",
+      "surfaceTertiary": "#2B3036",
+      "onSurfaceTertiary": "#9CA3AF",
+      "surfaceInverse": "#FFFFFF",
+      "onSurfaceInverse": "#111315",
+      "brand": "#BA4A34",
+      "brandPrimary": "#BA4A34",
+      "onBrandPrimary": "#FFFFFF",
+      "brandSecondary": "#D45B45",
+      "onBrandSecondary": "#111315",
+      "brandTertiary": "#3E231F",
+      "onBrandTertiary": "#F1A496",
+      "success": "#349052",
+      "onSuccess": "#FFFFFF",
+      "warning": "#F59E0B",
+      "onWarning": "#111315",
+      "error": "#EF4444",
+      "onError": "#FFFFFF",
+      "info": "#6B7280",
+      "onInfo": "#FFFFFF",
+      "border": "#2B3036",
+      "borderStrong": "#4B5563",
+      "divider": "#1C1F23"
+    }
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Plus Jakarta Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous iOS-native rhythm. Avoid cramped elements. Account for safe areas at screen root. Forms use single columns.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": "true",
+    "do's": [
+      "Use on sticky headers over scrolling content.",
+      "Use on bottom tab bars.",
+      "Apply translucent tinted base beneath the blur for readability."
+    ],
+    "dont's": [
+      "Never apply to standard list rows, cards, or inputs.",
+      "Do not use on dense data rows in the Admin dashboard."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Login",
+      "purpose": "Secure entry point with role-based selection (Admin, Técnico, Cliente).",
+      "states": {
+        "loading": "Centered spinner on screen.",
+        "empty": "N/A",
+        "error": "Standard inline error messages below form fields."
+      },
+      "layout": "Hero image (hero_infrastructure) occupying the top 40% with a vertical gradient scrim (transparent to surface). Below the image, clear typography with role-selection tabs/segmented control and clean login inputs. Large 44x44pt primary CTA at the bottom."
+    },
+    {
+      "name": "AdminDashboard",
+      "purpose": "Consolidated financial and operational overview.",
+      "states": {
+        "loading": "Skeleton loaders for KPI cards.",
+        "empty": "No financial data available yet.",
+        "error": "Error fetching metrics. Retry button displayed."
+      },
+      "layout": "Scrollable view with generous padding. Top: Segmented control (Hoy, Mes, Año). Middle: 2-column grid of KPI cards (Ventas, Gastos, Flujo de Caja, Facturación) using flexWrap. Bottom: Recent expenses/sales list."
+    },
+    {
+      "name": "WorkOrdersList",
+      "purpose": "Technician's glanceable list of assigned field jobs.",
+      "states": {
+        "loading": "List skeleton loader.",
+        "empty": "Illustration (empty_orders) + 'No hay órdenes de trabajo asignadas'.",
+        "error": "Error loading orders. Retry button."
+      },
+      "layout": "Glass sticky header with status filters (Solicitada, En ejecución). List of full-width cards containing status badges, client name, and address. Minimum 56pt tappable height per item."
+    },
+    {
+      "name": "WorkOrderExecution",
+      "purpose": "Detailed view for field technicians to log progress and close jobs.",
+      "states": {
+        "loading": "Full screen spinner.",
+        "empty": "N/A",
+        "error": "Failed to load order details. Retry button."
+      },
+      "layout": "Scrollable view. Top: Work Order ID and client details. Middle: Checklist for activities and large tap targets for photo evidence upload. Bottom: Sticky primary CTA ('Iniciar' or 'Cerrar Orden') anchored above the home indicator, allowing content to scroll behind it."
+    }
+  ],
+  "images": {
+    "hero_infrastructure": {
+      "url": "https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxpbmZyYXN0cnVjdHVyZSUyMGNvbnN0cnVjdGlvbiUyMG1vZGVybnxlbnwwfHx8fDE3ODQyMDQ5MDh8MA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxpbmZyYXN0cnVjdHVyZSUyMGNvbnN0cnVjdGlvbiUyMG1vZGVybnxlbnwwfHx8fDE3ODQyMDQ5MDh8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Modern infrastructure under construction"
+    },
+    "maintenance_tools": {
+      "url": "https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwbWFpbnRlbmFuY2UlMjB0b29sc3xlbnwwfHx8fDE3ODQyMDQ5MDl8MA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwbWFpbnRlbmFuY2UlMjB0b29sc3xlbnwwfHx8fDE3ODQyMDQ5MDl8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Industrial maintenance tools"
+    },
+    "profile_avatar": {
+      "url": "https://images.unsplash.com/photo-1740252117013-4fb21771e7ca?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxibGFuayUyMHByb2ZpbGUlMjBhdmF0YXJ8ZW58MHx8fHwxNzg0MjA0OTA5fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Profile avatar character"
+    },
+    "empty_orders": {
+      "url": "https://images.unsplash.com/photo-1573376670329-0261ea9fde97?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwxfHxlbXB0eSUyMGJveCUyMGlsbHVzdHJhdGlvbnxlbnwwfHx8fDE3ODQyMDQ5MDh8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Empty cardboard box representing no work orders"
+    }
+  },
+  "haptics": {
+    "button_press": "light",
+    "tab_switch": "light",
+    "status_change": "medium",
+    "photo_upload": "success",
+    "work_order_close": "success"
+  },
+  "instructions_to_main_agent": [
+    "Use Personality 1 (iOS-Native Clean). Implement comfortable padding, clean grouping, and strong typographical hierarchy using Plus Jakarta Sans.",
+    "Follow the EXACT color palette mapped in JSON. Blue is nuclear banned; use the defined charcoal/slate grays for generic info surfaces.",
+    "For the Admin Dashboard KPI cards, use a 2-column flexWrap grid with space-between and width math (screenWidth - 2*padding - gap)/2.",
+    "The Work Order Execution screen MUST have a sticky primary CTA at the bottom, placed inside a fixed container outside the scrollview, allowing the checklist/photos to scroll behind it.",
+    "Whenever overlaying text on the hero_infrastructure image, apply a vertical linear gradient scrim with at least 3 stops (transparent -> 20% surfaceInverse -> 70% surfaceInverse).",
+    "All interactive tap targets (buttons, list rows, tabs) must be at least 44x44pt. Use Phosphor icons uniformly.",
+    "Include 'expo-glass-effect' headers on the Work Orders List screen to maintain a premium feel while scrolling."
+  ]
+}
