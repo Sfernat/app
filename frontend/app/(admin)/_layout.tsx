@@ -54,6 +54,13 @@ export default function AdminLayout() {
           tabBarIcon: ({ color, size }) => <Ionicons name="mail" size={size} color={color} />,
         }}
       />
+      <Tabs.Screen
+        name="ia"
+        options={{
+          title: "IA",
+          tabBarIcon: ({ color, size }) => <Ionicons name="sparkles" size={size} color={color} />,
+        }}
+      />
     </Tabs>
   );
 }

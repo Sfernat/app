@@ -17,6 +17,12 @@ import bcrypt
 import jwt
 
 from notifications import send_notification
+from ai import (
+    chat_send as ai_chat_send,
+    profitability_analysis,
+    list_sessions as ai_list_sessions,
+    get_session_messages as ai_get_session_messages,
+)
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
@@ -635,7 +641,7 @@ async def preview_daily(user: dict = Depends(require_role("admin"))):
     return {"html": build_report_html(kpi, wos, sales, expenses), "kpi": kpi}
 
 
-# --- Twilio notifications (SMS + WhatsApp) ---
+# --- Seed ---
 class NotifyIn(BaseModel):
     to_phone: Optional[str] = None
     to_user_id: Optional[str] = None
@@ -683,6 +689,50 @@ async def notifications_status(user: dict = Depends(require_role("admin"))):
         "sms_from": sms_from,
         "whatsapp_from": wa_from,
         "admin_notify_phone": admin_phone,
+    }
+
+
+# --- AI (Claude Sonnet 4.5) ---
+class AiChatIn(BaseModel):
+    session_id: Optional[str] = None
+    message: str
+
+
+@api.post("/ai/chat")
+async def ai_chat(payload: AiChatIn, user: dict = Depends(require_role("admin"))):
+    sid = payload.session_id or f"admin-{user['id']}-default"
+    if not payload.message.strip():
+        raise HTTPException(400, "Mensaje vacío")
+    res = await ai_chat_send(db, user["id"], sid, payload.message.strip())
+    return {"session_id": sid, **res}
+
+
+@api.get("/ai/sessions")
+async def ai_sessions(user: dict = Depends(require_role("admin"))):
+    return await ai_list_sessions(db, user["id"])
+
+
+@api.get("/ai/sessions/{session_id}")
+async def ai_session_history(session_id: str, user: dict = Depends(require_role("admin"))):
+    return await ai_get_session_messages(db, user["id"], session_id)
+
+
+@api.post("/ai/sessions/new")
+async def ai_new_session(user: dict = Depends(require_role("admin"))):
+    return {"session_id": f"admin-{user['id']}-{uuid.uuid4().hex[:8]}"}
+
+
+@api.post("/ai/analyze/profitability")
+async def ai_analyze_profitability(user: dict = Depends(require_role("admin"))):
+    return await profitability_analysis(db)
+
+
+@api.get("/ai/status")
+async def ai_status(user: dict = Depends(require_role("admin"))):
+    return {
+        "configured": bool(os.environ.get("EMERGENT_LLM_KEY", "").strip()),
+        "model": "claude-sonnet-4-5-20250929",
+        "provider": "anthropic",
     }
 
 
