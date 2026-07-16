@@ -10,7 +10,11 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.emergent.workorderflow.yc4i3c"
+      "bundleIdentifier": "com.emergent.workorderflow.yc4i3c",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Registrar evidencia fotográfica del trabajo",
+        "NSPhotoLibraryUsageDescription": "Adjuntar fotos como evidencia de actividades"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +22,8 @@
         "backgroundColor": "#000000"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.emergent.workorderflow.yc4i3c"
+      "package": "com.emergent.workorderflow.yc4i3c",
+      "permissions": ["CAMERA", "READ_EXTERNAL_STORAGE"]
     },
     "web": {
       "bundler": "metro",
