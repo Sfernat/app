@@ -6,6 +6,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "expo-router";
+import * as Print from "expo-print";
+import * as Sharing from "expo-sharing";
 import { api } from "@/src/api";
 import { colors, spacing, radius, typography } from "@/src/theme";
 import { ScreenHeader, PrimaryButton, SecondaryButton, EmptyState } from "@/src/ui";
@@ -29,8 +31,10 @@ export default function AiTab() {
   const [aiOn, setAiOn] = useState<boolean | null>(null);
 
   const [report, setReport] = useState<string | null>(null);
+  const [reportHtml, setReportHtml] = useState<string | null>(null);
   const [reportBusy, setReportBusy] = useState(false);
   const [reportAt, setReportAt] = useState<string | null>(null);
+  const [savingPdf, setSavingPdf] = useState(false);
 
   const scrollRef = useRef<ScrollView>(null);
 
@@ -82,10 +86,12 @@ export default function AiTab() {
   const runAnalysis = async () => {
     setReportBusy(true);
     setReport(null);
+    setReportHtml(null);
     try {
       const res = await api.post("/ai/analyze/profitability");
       if (res.ok) {
         setReport(res.report);
+        setReportHtml(res.html);
         setReportAt(res.generated_at);
       } else {
         Alert.alert("IA no disponible", res.reason || "Error");
@@ -93,6 +99,31 @@ export default function AiTab() {
     } catch (e: any) {
       Alert.alert("Error", e?.message || "No se pudo generar");
     } finally { setReportBusy(false); }
+  };
+
+  const savePdf = async () => {
+    if (!reportHtml) return;
+    setSavingPdf(true);
+    try {
+      if (Platform.OS === "web") {
+        const w = window.open("", "_blank");
+        if (w) { w.document.write(reportHtml); w.document.close(); setTimeout(() => w.print(), 400); }
+        return;
+      }
+      const { uri } = await Print.printToFileAsync({ html: reportHtml, base64: false });
+      const canShare = await Sharing.isAvailableAsync();
+      if (canShare) {
+        await Sharing.shareAsync(uri, {
+          mimeType: "application/pdf",
+          dialogTitle: "Guardar informe de rentabilidad",
+          UTI: "com.adobe.pdf",
+        });
+      } else {
+        Alert.alert("PDF generado", `Archivo: ${uri}`);
+      }
+    } catch (e: any) {
+      Alert.alert("Error", e?.message || "No se pudo generar el PDF");
+    } finally { setSavingPdf(false); }
   };
 
   return (
@@ -229,7 +260,15 @@ export default function AiTab() {
                 disabled={reportBusy}
               />
               {report && (
-                <SecondaryButton testID="clear-report" icon="trash" label="Limpiar" onPress={() => { setReport(null); setReportAt(null); }} />
+                <>
+                  <SecondaryButton
+                    testID="save-pdf"
+                    icon="document-text"
+                    label={savingPdf ? "Preparando PDF..." : "Guardar / Compartir PDF"}
+                    onPress={savePdf}
+                  />
+                  <SecondaryButton testID="clear-report" icon="trash" label="Limpiar" onPress={() => { setReport(null); setReportHtml(null); setReportAt(null); }} />
+                </>
               )}
             </View>
           </View>
